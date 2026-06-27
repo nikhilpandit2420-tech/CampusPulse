@@ -1,0 +1,267 @@
+/* frontend/src/pages/HomePage.module.css */
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-7) var(--space-5);
+}
+
+/* ── Ambient background blobs ── */
+.blob1 {
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(59, 110, 248, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+  animation: blobDrift 12s ease-in-out infinite alternate;
+}
+
+.blob2 {
+  position: fixed;
+  bottom: -200px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 212, 170, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+  animation: blobDrift 16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes blobDrift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, 30px) scale(1.08); }
+}
+
+/* ── Container ── */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  animation: fadeUp 0.6s ease both;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--color-accent-glow);
+  color: var(--color-accent);
+  border: 1px solid rgba(59, 110, 248, 0.3);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: var(--space-5);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.titleAccent {
+  color: var(--color-accent);
+}
+
+.subtitle {
+  margin-top: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+/* ── Stack grid ── */
+.stackGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.stackItem {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  transition: border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.stackItem:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.stackIcon {
+  font-size: 1.4rem;
+}
+
+.stackLabel {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stackValue {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-top: 2px;
+}
+
+/* ── Test Section ── */
+.testSection {
+  text-align: center;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.sectionSubtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-6);
+}
+
+.buttonRow {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Buttons ── */
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.btnPrimary {
+  background: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 0 24px var(--color-accent-glow);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: #5580fa;
+  box-shadow: 0 0 36px rgba(59, 110, 248, 0.4);
+  transform: translateY(-2px);
+}
+
+.btnSecondary {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.btnSecondary:hover:not(:disabled) {
+  border-color: var(--color-accent-2);
+  color: var(--color-accent-2);
+  transform: translateY(-2px);
+}
+
+.btnPrimary:disabled,
+.btnSecondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Spinner ── */
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Results Grid ── */
+.resultsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-5);
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+
+.footerLinks {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ── Animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .page { padding: var(--space-5) var(--space-4); }
+  .stackGrid { grid-template-columns: 1fr 1fr; }
+  .buttonRow { flex-direction: column; align-items: stretch; }
+  .btnPrimary, .btnSecondary { justify-content: center; }
+}

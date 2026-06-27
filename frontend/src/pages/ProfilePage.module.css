@@ -1,0 +1,57 @@
+/* frontend/src/pages/ProfilePage.module.css */
+.page    { display: flex; flex-direction: column; gap: 24px; max-width: 760px; }
+.header  { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.title   { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; }
+.subtitle { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+
+.form    { display: flex; flex-direction: column; gap: 20px; }
+
+.section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sectionTitle { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.required { color: var(--error); margin-left: 2px; }
+.hint     { color: var(--text-muted); font-size: 12px; font-weight: 400; margin-left: 4px; }
+
+/* Skill chips preview */
+.skillPreview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.skillChip {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #fcd34d;
+}
+
+.formFooter { display: flex; justify-content: flex-end; }
+
+.skeleton {
+  height: 400px;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--border) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-lg);
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }

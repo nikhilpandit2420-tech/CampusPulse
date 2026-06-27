@@ -1,0 +1,54 @@
+/* frontend/src/pages/PostJobPage.module.css */
+.page    { display: flex; flex-direction: column; gap: 24px; max-width: 800px; }
+.header  { display: flex; justify-content: space-between; align-items: flex-start; }
+.title   { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; }
+.subtitle { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+
+.form    { display: flex; flex-direction: column; gap: 20px; }
+
+.section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sectionTitle { font-size: 1rem; font-weight: 700; }
+.sectionHint  { font-size: 13px; color: var(--text-secondary); margin-top: -8px; }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.req  { color: var(--error); margin-left: 2px; }
+.hint { color: var(--text-muted); font-size: 12px; font-weight: 400; margin-left: 4px; }
+
+/* Branch selector */
+.branchGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.branchChip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.branchChip:hover       { border-color: var(--accent); color: var(--accent); }
+.branchChipSelected     { background: var(--accent-light); border-color: var(--accent); color: var(--accent-dark); font-weight: 600; }
+.branchNote { font-size: 13px; color: var(--text-muted); font-style: italic; margin-top: 4px; }
+
+.formFooter { display: flex; gap: 12px; justify-content: flex-end; }
+
+@media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }

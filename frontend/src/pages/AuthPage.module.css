@@ -1,0 +1,119 @@
+/* frontend/src/pages/AuthPage.module.css */
+.page {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* Left decorative panel */
+.decorPanel {
+  width: 420px;
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.decorPanel::before {
+  content: "";
+  position: absolute;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217,119,6,0.18) 0%, transparent 70%);
+  top: -100px; right: -80px;
+}
+
+.decorContent { position: relative; z-index: 1; color: var(--text-inverse); }
+
+.decorIcon  { font-size: 2.8rem; margin-bottom: 20px; }
+.decorTitle { font-size: 1.8rem; font-weight: 800; margin-bottom: 14px; letter-spacing: -0.02em; font-family: var(--font-sans); }
+.decorText  { color: rgba(255,255,255,0.5); font-size: 15px; line-height: 1.6; margin-bottom: 28px; }
+
+.decorList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+}
+
+/* Demo box */
+.demoBox {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 28px;
+}
+.demoLabel { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; }
+.demoBtn {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.75);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+.demoBtn:hover { background: rgba(217,119,6,0.25); border-color: var(--accent); color: #fbbf24; }
+.demoHint { font-size: 12px; color: rgba(255,255,255,0.3); }
+.demoHint code { font-family: monospace; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; }
+
+/* Right form panel */
+.formPanel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+}
+
+.formBox {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.formHeader  { display: flex; flex-direction: column; gap: 6px; }
+.formTitle   { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.025em; color: var(--text-primary); }
+.formSub     { font-size: 14px; color: var(--text-secondary); }
+.link        { color: var(--accent); font-weight: 600; }
+.link:hover  { text-decoration: underline; }
+
+.form { display: flex; flex-direction: column; gap: 16px; }
+
+/* Role toggle */
+.roleToggle { display: flex; gap: 8px; }
+.roleBtn {
+  flex: 1;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.roleBtn:hover      { border-color: var(--accent); color: var(--accent); }
+.roleBtnActive      { background: var(--accent-light); border-color: var(--accent); color: var(--accent-dark); }
+
+@media (max-width: 768px) {
+  .decorPanel { display: none; }
+  .formBox    { max-width: 100%; }
+}

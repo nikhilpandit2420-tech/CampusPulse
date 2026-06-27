@@ -1,0 +1,62 @@
+/* frontend/src/pages/MyPostsPage.module.css */
+.page    { display: flex; flex-direction: column; gap: 24px; }
+.header  { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.title   { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.025em; }
+.subtitle { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+
+.list { display: flex; flex-direction: column; gap: 12px; }
+
+.jobRow {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  transition: box-shadow 0.2s;
+}
+.jobRow:hover      { box-shadow: var(--shadow-md); }
+.jobRowExpired     { opacity: 0.65; }
+
+.jobMain { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.jobTop  { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.jobTitle   { font-size: 1.05rem; font-weight: 700; }
+.jobCompany { font-size: 13px; color: var(--text-secondary); margin-top: 2px; font-weight: 500; }
+
+.jobMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.jobMeta strong { color: var(--text-primary); }
+
+.jobActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.applicantCount { text-align: center; }
+.applicantNum   { font-size: 1.8rem; font-weight: 800; color: var(--accent); display: block; line-height: 1; }
+.applicantLabel { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Empty */
+.empty { text-align: center; padding: 60px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.emptyIcon  { font-size: 2.5rem; }
+.emptyTitle { font-size: 1.1rem; font-weight: 700; }
+.emptySub   { font-size: 14px; color: var(--text-secondary); max-width: 360px; }
+
+/* Skeleton */
+.skeleton {
+  height: 100px;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--border) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-lg);
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
